@@ -1,0 +1,12 @@
+import { launch, open } from './lib.mjs';
+const b = await launch();
+const { p } = await open(b, 'http://127.0.0.1:5300/', { w: 1440, h: 900 });
+await p.waitForTimeout(3000);
+const info = await p.evaluate(() => { const el = document.getElementById('gallery'); const r = el.getBoundingClientRect(); return { top: r.top + scrollY, h: el.offsetHeight }; });
+await p.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), info.top + 0.77 * (info.h - 900));
+await p.waitForTimeout(3500);
+await p.screenshot({ path: '/private/tmp/claude-501/s/768796079383/scratchpad/ch/f_ok.png', clip: { x: 200, y: 100, width: 1050, height: 700 } });
+await p.click('button[aria-label*="Take down service A·1"]');
+await p.waitForTimeout(5500);
+await p.screenshot({ path: '/private/tmp/claude-501/s/768796079383/scratchpad/ch/f_down.png', clip: { x: 200, y: 100, width: 1050, height: 700 } });
+await b.close();

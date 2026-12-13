@@ -19,8 +19,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["'EB Garamond'", "Georgia", "serif"],
-        mono: ["'JetBrains Mono'", "ui-monospace", "monospace"],
+        sans: ["'EB Garamond Variable'", "'EB Garamond'", "Georgia", "serif"],
+        display: ["'Libre Caslon Condensed'", "'EB Garamond Variable'", "Georgia", "serif"],
+        mono: ["'JetBrains Mono Variable'", "'JetBrains Mono'", "ui-monospace", "monospace"],
       },
       colors: {
         border: "hsl(var(--border))",

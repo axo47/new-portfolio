@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# third-party skill copies and QA tooling
+.claude/skills/
+tools/qa/node_modules
+prototypes/*/node_modules
+.shots/

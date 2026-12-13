@@ -1,135 +1,167 @@
-@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/*
+  Computational Editorial. Palette (owner-approved, do not add hues):
+  Ivory #F8F5EF · Ink #191919 · Oxblood #962438 · Stone #C8B9AC · Rose #E7D0D2
+*/
 @layer base {
   :root {
-    /* Academic paper: warm off-white, near-black ink, one oxblood accent */
-    --background: 42 20% 98%;
-    --foreground: 0 0% 5%;
+    --background: 40 39% 95%;          /* ivory */
+    --foreground: 0 0% 10%;            /* ink */
 
-    --card: 0 0% 98%;
-    --card-foreground: 0 0% 5%;
+    --card: 40 39% 97%;
+    --card-foreground: 0 0% 10%;
+    --popover: 40 39% 97%;
+    --popover-foreground: 0 0% 10%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 5%;
+    --primary: 349 61% 36%;            /* oxblood */
+    --primary-foreground: 40 39% 95%;
 
-    --primary: 350 62% 38%;
-    --primary-foreground: 0 0% 100%;
+    --secondary: 355 32% 91%;          /* rose, lightened */
+    --secondary-foreground: 0 0% 10%;
+    --muted: 28 20% 73%;               /* stone */
+    --muted-foreground: 0 0% 30%;
+    --accent: 355 32% 86%;             /* rose */
+    --accent-foreground: 0 0% 10%;
 
-    --secondary: 350 60% 96%;
-    --secondary-foreground: 0 0% 5%;
+    --destructive: 349 61% 36%;
+    --destructive-foreground: 40 39% 95%;
 
-    --muted: 350 60% 96%;
-    --muted-foreground: 220 6% 36%;
+    --border: 30 14% 80%;
+    --input: 30 14% 80%;
+    --ring: 349 61% 36%;
+    --radius: 0.125rem;
 
-    --accent: 350 60% 96%;
-    --accent-foreground: 0 0% 5%;
+    --ink: 0 0% 10%;
+    --stone: 28 20% 73%;
+    --rose: 355 32% 86%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 0 0% 88%;
-    --input: 0 0% 88%;
-    --ring: 350 62% 38%;
-
-    --radius: 0.25rem;
-
-    --sidebar-background: 42 20% 98%;
-    --sidebar-foreground: 0 0% 5%;
-    --sidebar-primary: 350 62% 38%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 350 60% 96%;
-    --sidebar-accent-foreground: 0 0% 5%;
-    --sidebar-border: 0 0% 88%;
-    --sidebar-ring: 350 62% 38%;
+    --sidebar-background: 40 39% 95%;
+    --sidebar-foreground: 0 0% 10%;
+    --sidebar-primary: 349 61% 36%;
+    --sidebar-primary-foreground: 40 39% 95%;
+    --sidebar-accent: 355 32% 86%;
+    --sidebar-accent-foreground: 0 0% 10%;
+    --sidebar-border: 30 14% 80%;
+    --sidebar-ring: 349 61% 36%;
   }
-}
 
-@layer base {
-  * {
-    @apply border-border;
-  }
+  * { @apply border-border; }
 
   html {
     font-size: 112.5%;
     scroll-behavior: smooth;
-    scroll-padding-top: 4rem;
+    scroll-padding-top: 6.5rem;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'EB Garamond', Georgia, serif;
+    font-family: 'EB Garamond Variable', 'EB Garamond', Georgia, serif;
+    font-feature-settings: "kern", "liga";
   }
 
-  ::selection {
-    background: hsl(var(--primary) / 0.2);
-  }
+  ::selection { background: hsl(var(--primary) / 0.22); }
+
+  :focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 3px; }
 }
 
 @layer components {
-  .font-academic {
-    font-family: 'EB Garamond', Georgia, serif;
+  .font-academic { font-family: 'EB Garamond Variable', 'EB Garamond', Georgia, serif; }
+  .font-mono-math { font-family: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace; }
+  .font-display { font-family: 'Libre Caslon Condensed', 'EB Garamond Variable', Georgia, serif; font-weight: 400; }
+
+  /* Stripe-Press style bracket label: [ LABEL ] */
+  .label {
+    font-family: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.72rem;
+    line-height: 1.3;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+  .label-b::before { content: "[ "; }
+  .label-b::after { content: " ]"; }
+
+  .section-pad { padding-block: 2.5rem; }
+  @media (min-width: 768px) { .section-pad { padding-block: 3.5rem; } }
+  .section-rule { @apply h-px w-full bg-border; }
+  @media (min-width: 1280px) { main .container { padding-right: 5.5rem; } }
+  .rule { height: 1px; background: hsl(var(--ink)); }
+  .rule-soft { height: 1px; background: hsl(var(--border)); }
+
+  /* running text */
+  .prose-body {
+    font-size: 1.2rem;
+    line-height: 1.52;
+    max-width: 62ch;
+    text-wrap: pretty;
+    hyphens: manual;
+    font-variant-numeric: oldstyle-nums;
+    font-feature-settings: "kern", "liga", "onum";
+  }
+  .lede { font-size: clamp(1.35rem, 2vw, 1.75rem); line-height: 1.32; max-width: 40ch; text-wrap: balance; }
+  .bullets > li { position: relative; padding-left: 1.1em; }
+  .bullets > li::before { content: "–"; position: absolute; left: 0; color: hsl(var(--primary)); }
+
+  /* the framed plate that holds one object, as on Stripe Press */
+  .plate {
+    position: relative;
+    border: 1px solid hsl(var(--ink));
+    overflow: hidden;
+    background: hsl(var(--rose));
+  }
+  .plate-stone { background: hsl(var(--stone) / 0.55); }
+  .plate-paper { background: hsl(var(--card)); }
+  .plate-ink { background: hsl(var(--ink)); color: #F8F5EF; }
+  .plate canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
+
+  .caption-bar {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1.5rem;
+    padding-top: .55rem;
   }
 
-  .font-mono-math {
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
+  .btn-b {
+    font-family: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.72rem; letter-spacing: .07em; text-transform: uppercase;
+    padding: .38rem .6rem; border: 1px solid hsl(var(--ink)); background: transparent; color: inherit;
+    transition: background-color .15s, color .15s;
   }
-
-  .section-number {
-    @apply font-mono-math text-base tracking-[0.05em] text-primary sm:text-lg;
-  }
-
-  .section-rule {
-    @apply h-px w-full bg-border;
-  }
+  .btn-b:hover, .btn-b[aria-pressed="true"] { background: hsl(var(--ink)); color: hsl(var(--background)); }
+  .plate-ink .btn-b { border-color: #F8F5EF; }
+  .plate-ink .btn-b:hover, .plate-ink .btn-b[aria-pressed="true"] { background: #F8F5EF; color: #191919; }
 
   .tag-pill {
-    @apply font-mono-math inline-block rounded-sm bg-secondary px-2 py-0.5 text-base text-primary;
+    @apply font-mono-math inline-block rounded-sm border border-border px-2 py-0.5;
+    font-size: .72rem; letter-spacing: .04em;
   }
+  .terminal-link { @apply font-mono-math text-base text-foreground transition-colors duration-200 hover:text-primary; }
+  .terminal-link::before { content: "> "; @apply text-primary; }
+  .section-number { @apply font-mono-math text-primary; font-size: .8rem; letter-spacing: .05em; }
+  .citation-number { @apply font-mono-math font-medium text-primary; }
 
-  .citation-number {
-    @apply font-mono-math font-medium text-primary;
-  }
+  /* range input in the site's voice */
+  .range-b { -webkit-appearance: none; appearance: none; height: 1px; background: currentColor; width: 100%; outline-offset: 8px; }
+  .range-b::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 0; background: hsl(var(--primary)); border: 0; cursor: ew-resize; }
+  .range-b::-moz-range-thumb { width: 14px; height: 14px; border-radius: 0; background: hsl(var(--primary)); border: 0; cursor: ew-resize; }
 
-  .terminal-link {
-    @apply font-mono-math text-base text-foreground transition-colors duration-200 hover:text-primary;
-  }
-  .terminal-link::before {
-    content: "> ";
-    @apply text-primary;
-  }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 3px; }
 
-  ::-webkit-scrollbar {
-    width: 6px;
-  }
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: hsl(var(--border));
-    border-radius: 3px;
-  }
+  /* the title strip scrolls sideways on phones without a visible bar */
+  .no-bar { scrollbar-width: none; }
+  .no-bar::-webkit-scrollbar { display: none; }
 }
 
-/* PolyMath-style drifting glyphs: one keyframe, per-glyph CSS variables */
 @keyframes math-float {
-  0%   { transform: translate(0, 0) rotate(0deg); }
-  33%  { transform: translate(calc(var(--dx) * 0.5), calc(var(--dy) * -1)) rotate(var(--rot)); }
-  66%  { transform: translate(calc(var(--dx) * -0.3), calc(var(--dy) * 0.7)) rotate(calc(var(--rot) * -0.6)); }
-  100% { transform: translate(var(--dx), calc(var(--dy) * -0.5)) rotate(calc(var(--rot) * 0.4)); }
+  0%   { transform: translate(0, 0); }
+  33%  { transform: translate(calc(var(--dx) * 0.5), calc(var(--dy) * -1)); }
+  66%  { transform: translate(calc(var(--dx) * -0.3), calc(var(--dy) * 0.7)); }
+  100% { transform: translate(var(--dx), calc(var(--dy) * -0.5)); }
 }
-
-@keyframes slow-rotate {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes node-pulse {
-  0%, 100% { opacity: 0.35; }
-  50%      { opacity: 0.9; }
-}
+@keyframes typeset { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -138,4 +170,14 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* gallery: controls and measurements stay out of sight until the visitor touches the figure */
+@layer components {
+  .rh { opacity: 0; transition: opacity .3s ease; }
+  .scene:hover .rh, .scene:focus-within .rh { opacity: 1; }
+  @media (hover: none) { .rh { opacity: 1; } }
+  .text-link { font-family: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace; font-size: .72rem; letter-spacing: .07em; text-transform: uppercase; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+  .text-link:hover, .text-link[aria-pressed="true"] { color: hsl(var(--primary)); }
+  .stand { font-family: 'Libre Caslon Condensed', 'EB Garamond Variable', Georgia, serif; font-style: italic; font-weight: 400; line-height: 1.12; text-wrap: balance; }
 }

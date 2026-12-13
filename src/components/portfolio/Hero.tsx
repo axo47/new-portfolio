@@ -16,7 +16,7 @@ export const Hero = () => {
   const { t } = useLang();
 
   return (
-    <section id="top" className="relative py-8 md:py-10">
+    <section id="profile" className="relative py-8 md:py-10">
       <div className="container mx-auto px-6 md:px-12">
         <Reveal>
           <p className="section-number mb-4">{t(ui.hero.label)}</p>

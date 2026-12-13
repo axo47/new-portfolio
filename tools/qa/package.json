@@ -1,0 +1,7 @@
+{
+  "name": "portfolio-qa",
+  "private": true,
+  "type": "module",
+  "description": "Isolated browser-testing tooling. Not part of the site build.",
+  "devDependencies": { "playwright": "1.66.0" }
+}

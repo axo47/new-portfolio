@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+import { execSync } from 'node:child_process';
+const exe = execSync("find ~/Library/Caches/ms-playwright -name chrome-headless-shell -type f | sort | tail -1").toString().trim();
+const b = await chromium.launch({ executablePath: exe, args: ['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'] });
+const p = await (await b.newContext({ viewport:{width:1440,height:900} })).newPage();
+p.on('console', m => { if(!m.text().includes('GL Driver')) console.log('console:', m.type(), m.text().slice(0,300)); });
+await p.goto('http://127.0.0.1:5180/?t=sculpt&freeze=1&px=0.62&py=0.5&ui=0'); await p.waitForFunction(()=>window.__ready); 
+console.log(await p.evaluate(()=>{ const d=window.__dbg; const i=d.renderer.info; return JSON.stringify({calls:i.render.calls, tris:i.render.triangles, programs:i.programs.length, clayVisible:d.clay.visible, shadowEnabled:d.renderer.shadowMap.enabled, sunShadow: !!d.sun.shadow.map, soft:d.softGround.visible, camPos:d.camera.position.toArray().map(x=>+x.toFixed(2))}) }));
+await p.evaluate(()=>{ window.__dbg.clay.material.color.set('#ff0000'); });
+await p.waitForTimeout(300); await p.evaluate(()=>window.__dbg.renderer.render(window.__dbg.scene, window.__dbg.camera));
+await p.screenshot({path:'/private/tmp/claude-501/s/768796079383/scratchpad/lab/dbg.png'});
+await b.close();

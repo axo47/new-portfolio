@@ -1,0 +1,14 @@
+import { launch, open } from './lib.mjs';
+const [prog = '0.32'] = process.argv.slice(2);
+const b = await launch();
+const { p, logs } = await open(b, 'http://127.0.0.1:5300/', { w: 1440, h: 900 });
+p.on('crash', () => console.log('PAGE CRASH'));
+p.on('pageerror', (e) => console.log('ERR', e.stack?.slice(0, 600)));
+await p.waitForTimeout(3000);
+const info = await p.evaluate(() => { const el = document.getElementById('gallery'); const r = el.getBoundingClientRect(); return { top: r.top + scrollY, h: el.offsetHeight }; });
+await p.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), info.top + parseFloat(prog) * (info.h - 900));
+await p.waitForTimeout(3000);
+console.log('title', await p.title(), 'bodylen', await p.evaluate(() => document.body.innerText.length));
+await p.screenshot({ path: '/private/tmp/claude-501/s/768796079383/scratchpad/c3/dbg.png' });
+console.log(logs.filter((l) => !l.startsWith('warning')).slice(0, 8).join('\n'));
+await b.close();

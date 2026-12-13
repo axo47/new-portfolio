@@ -1,0 +1,9 @@
+/* Chapter 2 — adapted from Codrops "Scroll3DGrid" and "Staggered3DGridAnimations" (MIT, © Codrops). Lenis dropped: native scroll only. */
+.w-grid { display: grid; place-items: center; width: 100%; padding: 2rem 0; perspective: var(--perspective, 1500px); overflow: hidden; }
+.w-grid-wrap { width: var(--grid-width, 105%); display: grid; grid-template-columns: repeat(var(--grid-columns, 8), 1fr); gap: var(--grid-gap, 2vw); transform-style: preserve-3d; }
+.w-item { aspect-ratio: var(--grid-item-ratio, 0.85); width: 100%; overflow: hidden; position: relative; border-radius: 3px; background: hsl(var(--background)); box-shadow: 0 0 0 1px rgba(25,25,25,.12); will-change: transform, opacity; }
+.w-item > canvas { position: absolute; inset: 0; transform-origin: 50% 50%; will-change: transform; }
+.w-chip { position: absolute; left: 8px; bottom: 7px; font: 500 10px/1 "JetBrains Mono Variable", "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: hsl(var(--primary)); mix-blend-mode: normal; }
+.w-item.dark .w-chip { color: #C9566B; }
+@media (max-width: 760px) { .w-grid { --grid-columns: 4 !important; --grid-width: 120% !important; } }
+.w-plate { transform-style: preserve-3d; will-change: transform, opacity, filter; }

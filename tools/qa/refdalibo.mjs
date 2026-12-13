@@ -1,0 +1,22 @@
+import { launch } from './lib.mjs';
+const OUT = new URL('../../docs/direction/refs/', import.meta.url).pathname;
+const leaf = (rel, rows, cost, w = 32) => ({ 'Node Type': 'Seq Scan', 'Relation Name': rel, Alias: rel, 'Startup Cost': 0, 'Total Cost': cost, 'Plan Rows': rows, 'Plan Width': w, 'Actual Startup Time': 0.01, 'Actual Total Time': cost / 40, 'Actual Rows': rows, 'Actual Loops': 1, 'Parallel Aware': false, 'Shared Hit Blocks': 100, 'Shared Read Blocks': 0 });
+const hj = (cost, rows, a, b, t) => ({ 'Node Type': 'Hash Join', 'Join Type': 'Inner', 'Startup Cost': cost / 3, 'Total Cost': cost, 'Plan Rows': rows, 'Plan Width': 64, 'Actual Startup Time': 1, 'Actual Total Time': t, 'Actual Rows': rows, 'Actual Loops': 1, 'Parallel Aware': false, 'Hash Cond': '(a.id = b.id)', Plans: [{ ...a, 'Parent Relationship': 'Outer' }, { 'Node Type': 'Hash', 'Parent Relationship': 'Inner', 'Startup Cost': 10, 'Total Cost': 10, 'Plan Rows': b['Plan Rows'], 'Plan Width': 32, 'Actual Startup Time': 1, 'Actual Total Time': 1.2, 'Actual Rows': b['Actual Rows'], 'Actual Loops': 1, Plans: [{ ...b, 'Parent Relationship': 'Outer' }] }] });
+const plan = [{ Plan: { 'Node Type': 'Aggregate', Strategy: 'Hashed', 'Startup Cost': 4200, 'Total Cost': 4230, 'Plan Rows': 40, 'Plan Width': 48, 'Actual Startup Time': 88, 'Actual Total Time': 88.4, 'Actual Rows': 40, 'Actual Loops': 1, Plans: [{ ...hj(4100, 52000, hj(2600, 48000, hj(1200, 30000, leaf('orders', 30000, 900), leaf('customers', 5000, 120), 24), leaf('lineitem', 48000, 1500), 61), leaf('part', 900, 60), 84), 'Parent Relationship': 'Outer' }] }, 'Planning Time': 0.4, 'Execution Time': 88.9 }];
+const b = await launch();
+const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+const p = await ctx.newPage();
+await p.route('**/*', r => r.request().url().startsWith('file:') ? r.continue() : r.abort());
+await p.goto('file:///private/tmp/claude-501/s/768796079383/scratchpad/pev2dl/pev2.html', { waitUntil: 'domcontentloaded', timeout: 45000 });
+await p.waitForTimeout(3000);
+await p.screenshot({ path: OUT + 'pev2-0.png' });
+console.log('textareas', await p.locator('textarea').count());
+await p.locator('textarea').first().fill(JSON.stringify(plan));
+const q = p.locator('textarea').nth(1); if (await q.count()) await q.fill('SELECT p.name, sum(l.qty) FROM orders o JOIN customers c ON ... JOIN lineitem l ON ... JOIN part p ON ... GROUP BY p.name');
+console.log(JSON.stringify(await p.locator('button, input[type=submit]').evaluateAll(els => els.map(e => (e.textContent||e.value||'').trim()))));
+await p.locator('button:has-text("Submit")').first().click();
+await p.waitForTimeout(500);
+for (const t of ['Confirm']) { const c = p.locator(`button:has-text("${t}")`).first(); if (await c.isVisible().catch(()=>false)) await c.click(); }
+await p.waitForTimeout(3500);
+await p.screenshot({ path: OUT + 'pev2-1.png' });
+await b.close();
